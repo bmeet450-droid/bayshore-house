@@ -21,6 +21,7 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);fon
 #top{top:var(--t);left:var(--l);display:flex;gap:10px;align-items:center}
 #planbtn{font:500 14px 'DM Sans',sans-serif;height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
 #planbtn svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.8}
+#times{display:flex;height:44px;padding:3px;gap:2px;border-radius:4px;background:var(--paper)}#times button{display:flex;gap:7px;align-items:center;padding:0 12px;border:0;border-radius:3px;background:none;color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}#times svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#times button[aria-pressed=true]{background:var(--ink);color:var(--paper)}#times .busy svg{animation:pulse .8s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.25}}
 #tiles{right:var(--r);bottom:var(--b);display:flex;flex-direction:column;gap:8px;width:238px}
 #tiles a{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:4px;color:inherit;text-decoration:none;overflow:hidden;height:72px}
 #tiles img{width:44px;height:72px;object-fit:cover;flex:none}#tiles span{display:grid;min-width:0;padding-right:10px}#tiles small{color:#7d6331;font-size:12px}#tiles b{font:600 19px/1.1 'Cormorant Garamond',serif;white-space:nowrap}#tiles em{font-style:normal;font-size:12px;color:#5f574b}
@@ -43,15 +44,16 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);fon
 #enter{font:600 16px 'DM Sans',sans-serif;height:50px;padding:0 26px;border:0;border-radius:4px;background:var(--gold);color:#1d1a16;cursor:pointer}#enter:disabled{background:#6b6255;color:#fbf8f2;cursor:default}
 #bar{height:2px;width:min(300px,70vw);background:#fbf8f233;margin-top:18px}#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}.ready #bar{visibility:hidden}
 .t{display:none}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:560px),(max-height:460px){#times span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#times button{padding:0;width:40px;justify-content:center}#planbtn{padding:0 12px}}
 @media(pointer:coarse){#joy{display:block}#keys,.d{display:none}.t{display:inline}}
-@media(pointer:coarse) and (orientation:portrait){#tiles{bottom:calc(var(--b) + 150px);width:auto;left:var(--l);flex-direction:row}#tiles{overflow-x:auto;scrollbar-width:none}#tiles a{flex:1 0 148px;max-width:238px}#tiles b{font-size:17px;white-space:normal}#tiles em{font-size:11px}#turn{display:block;right:var(--r);bottom:calc(var(--b) + 40px);width:150px;color:var(--paper);background:#1d1a16b8;border-radius:4px;padding:9px 12px;font-size:13px}}
+@media(pointer:coarse) and (orientation:portrait){#top{flex-direction:column;align-items:flex-start;gap:8px}#tiles{bottom:calc(var(--b) + 150px);width:auto;left:var(--l);flex-direction:row}#tiles{overflow-x:auto;scrollbar-width:none}#tiles a{flex:1 0 148px;max-width:238px}#tiles b{font-size:17px;white-space:normal}#tiles em{font-size:11px}#turn{display:block;right:var(--r);bottom:calc(var(--b) + 40px);width:150px;color:var(--paper);background:#1d1a16b8;border-radius:4px;padding:9px 12px;font-size:13px}}
 @media(max-height:460px){#tiles{width:186px;gap:6px}#tiles a,#tiles img{height:46px}#tiles img{width:34px}#tiles small{display:none}#tiles b{font-size:17px}#tiles em{font-size:11px}#joy{width:108px;height:108px}#joy i{inset:29px}#start p{margin:8px 0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="3D view of the house. Walk with W A S D or the arrow keys, drag to look around."></canvas>
-<div id="top" class="ui"><button id="planbtn" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 18 18"><path d="M1.5 1.5h15v15h-15zM8 1.5V7M8 10.5v6M8 10.5h3.5M14.5 10.5h2"/></svg><span id="room">Entry hall</span></button></div>
+<div id="top" class="ui"><button id="planbtn" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 18 18"><path d="M1.5 1.5h15v15h-15zM8 1.5V7M8 10.5v6M8 10.5h3.5M14.5 10.5h2"/></svg><span id="room">Entry hall</span></button><div id="times" role="group" aria-label="Time of day"><button data-t="day"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/></svg><span>Day</span></button><button data-t="evening"><svg viewBox="0 0 20 20"><path d="M5.5 13.5a4.5 4.5 0 0 1 9 0M1.5 13.5h17M5 17h10M10 3v3M3.2 6.7l1.8 1.8M16.8 6.7 15 8.5"/></svg><span>Evening</span></button><button data-t="night"><svg viewBox="0 0 20 20"><path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.800 8.800Z"/></svg><span>Night</span></button></div></div>
 <button id="full" class="ui" aria-label="Full screen"><svg viewBox="0 0 18 18"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg></button>
 <dialog id="home"><h2>Full screen on iPhone</h2><ol><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Bayshore House from your Home Screen</li></ol><p>It opens with no tabs or address bar.</p><form method="dialog"><button>Got it</button></form></dialog>
 <div id="swipe" hidden><div><svg viewBox="0 0 40 56"><path d="M20 52V8M6 22 20 8l14 14"/></svg><b>Swipe up for full screen</b><button id="skip">Skip</button></div></div>
@@ -63,6 +65,6 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);fon
 <div id="joy" class="ui"><i></i></div>
 <div id="turn" class="ui">Turn your phone sideways for a wider view</div>
 <div id="start"><h1>Bayshore House</h1><p>Walk through a full home finished in our tiles. <span class="d">Use W A S D and the mouse.</span><span class="t">Use the joystick to walk and drag to look around.</span></p><button id="enter" disabled>Opening the house</button><div id="bar"><i></i></div></div>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
