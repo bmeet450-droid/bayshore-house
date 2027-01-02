@@ -25,9 +25,12 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);fon
 #tiles a{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:4px;color:inherit;text-decoration:none;overflow:hidden;height:72px}
 #tiles img{width:44px;height:72px;object-fit:cover;flex:none}#tiles span{display:grid;min-width:0;padding-right:10px}#tiles small{color:#7d6331;font-size:12px}#tiles b{font:600 19px/1.1 'Cormorant Garamond',serif;white-space:nowrap}#tiles em{font-style:normal;font-size:12px;color:#5f574b}
 #tiles a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
-#plan{z-index:4;position:fixed;top:calc(var(--t) + 54px);left:var(--l);background:var(--paper);border-radius:4px;padding:12px;width:min(420px,calc(100vw - 32px),calc((100dvh - 100px)*1.2))}
+#plan{z-index:4;position:fixed;top:calc(var(--t) + 54px);left:var(--l);background:var(--paper);border-radius:4px;padding:12px;width:min(420px,calc(100vw - 32px),calc((100dvh - 154px)*1.17))}
 #plan svg{display:block;width:100%;height:auto;overflow:visible}#plan rect{fill:#efe8db;stroke:var(--paper);stroke-width:.35;transition:fill .15s}#plan g{cursor:pointer;outline:0}#plan g:hover rect,#plan g:focus-visible rect{fill:#e2d3b4}#plan .on rect{fill:#d9c08d}
 #plan text{font:500 1.35px 'DM Sans',sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}#me{fill:var(--ink);stroke:var(--paper);stroke-width:.2;pointer-events:none}
+#floors{display:flex;gap:6px;margin-bottom:10px}#floors button{flex:1;height:44px;border:0;border-radius:4px;background:#efe8db;color:var(--ink);font:500 14px 'DM Sans',sans-serif;cursor:pointer}#floors button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#signs{position:fixed;inset:0;pointer-events:none;overflow:hidden}.sign{position:absolute;left:0;top:0;pointer-events:auto;display:flex;gap:11px;align-items:center;min-height:48px;padding:8px 16px 8px 12px;border:0;border-radius:4px;background:#1d1a16d9;color:var(--paper);text-align:left;cursor:pointer;will-change:transform}.sign svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;animation:nudge 1.6s ease-in-out infinite}.sign span{display:grid}.sign b{font:600 20px/1.1 'Cormorant Garamond',serif;white-space:nowrap}.sign em{font:400 13px/1.3 'DM Sans',sans-serif;white-space:nowrap}@keyframes nudge{50%{transform:translateY(3px)}}
+#wait{position:fixed;z-index:4;left:50%;top:38%;transform:translateX(-50%);background:var(--paper);border-radius:4px;padding:13px 20px;font-size:15px;white-space:nowrap}
 #joy{left:calc(var(--l) + 14px);bottom:calc(var(--b) + 10px);width:124px;height:124px;border-radius:50%;background:#1d1a1647;border:1.5px solid #fbf8f2b0;touch-action:none;display:none}#joy i{position:absolute;inset:34px;border-radius:50%;background:var(--paper)}
 #keys{left:var(--l);bottom:var(--b);color:var(--paper);background:#1d1a16b8;border-radius:4px;padding:9px 13px;font-size:13px}
 #full{top:var(--t);right:var(--r);width:44px;height:44px;border:0;border-radius:4px;background:var(--paper);display:grid;place-items:center;cursor:pointer}#full svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8}
@@ -52,12 +55,14 @@ html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);fon
 <button id="full" class="ui" aria-label="Full screen"><svg viewBox="0 0 18 18"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg></button>
 <dialog id="home"><h2>Full screen on iPhone</h2><ol><li>Tap the Share button in Safari</li><li>Choose Add to Home Screen</li><li>Open Bayshore House from your Home Screen</li></ol><p>It opens with no tabs or address bar.</p><form method="dialog"><button>Got it</button></form></dialog>
 <div id="swipe" hidden><div><svg viewBox="0 0 40 56"><path d="M20 52V8M6 22 20 8l14 14"/></svg><b>Swipe up for full screen</b><button id="skip">Skip</button></div></div>
-<div id="plan" hidden><svg viewBox="0 0 45 36.6"></svg></div>
+<div id="signs"></div>
+<div id="wait" role="status" hidden></div>
+<div id="plan" hidden><div id="floors"><button data-f="2">Second floor</button><button data-f="1">First floor</button><button data-f="0">Basement</button></div><svg viewBox="0 0 45 37.6"></svg></div>
 <div id="tiles" class="ui"></div>
 <div id="keys" class="ui">W A S D to walk, move the mouse to look. Esc frees the cursor</div>
 <div id="joy" class="ui"><i></i></div>
 <div id="turn" class="ui">Turn your phone sideways for a wider view</div>
 <div id="start"><h1>Bayshore House</h1><p>Walk through a full home finished in our tiles. <span class="d">Use W A S D and the mouse.</span><span class="t">Use the joystick to walk and drag to look around.</span></p><button id="enter" disabled>Opening the house</button><div id="bar"><i></i></div></div>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
